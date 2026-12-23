@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
  */
 export function ViewCounter({ slug, initialViews }: { slug: string; initialViews: number }) {
   const [views, setViews] = useState(initialViews);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<"idle" | "counting" | "failed">("counting");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -22,8 +22,9 @@ export function ViewCounter({ slug, initialViews }: { slug: string; initialViews
         if (!response.ok) throw new Error(String(response.status));
         const data = (await response.json()) as { views?: number };
         if (typeof data.views === "number") setViews(data.views);
+        setStatus("idle");
       } catch {
-        if (!controller.signal.aborted) setFailed(true);
+        if (!controller.signal.aborted) setStatus("failed");
       }
     }
 
@@ -31,13 +32,22 @@ export function ViewCounter({ slug, initialViews }: { slug: string; initialViews
     return () => controller.abort();
   }, [slug]);
 
+  const label =
+    status === "failed" ? "浏览暂不可用" : `${views.toLocaleString("zh-CN")} 次浏览`;
+
   return (
     <span
-      className="inline-flex items-center gap-1"
-      title={failed ? "当前部署未配置持久化存储，计数可能不准" : undefined}
+      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-muted"
+      title={
+        status === "failed"
+          ? "当前部署未配置持久化存储，计数可能不准"
+          : status === "counting"
+            ? "正在记录本次浏览"
+            : undefined
+      }
     >
       <svg
-        className="h-3.5 w-3.5"
+        className={`h-3.5 w-3.5 ${status === "counting" ? "animate-pulse" : ""}`}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -49,7 +59,9 @@ export function ViewCounter({ slug, initialViews }: { slug: string; initialViews
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
         <circle cx="12" cy="12" r="2.5" />
       </svg>
-      <span aria-live="polite">{views} 次浏览</span>
+      <span aria-live="polite" aria-atomic="true">
+        {label}
+      </span>
     </span>
   );
 }

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { MdxContent } from "@/components/mdx-content-renderer";
+import { PostComments } from "@/components/post-comments";
 import { PostNav } from "@/components/post-nav";
-import { ViewCounter } from "@/components/view-counter";
+import { PostViews } from "@/components/post-views";
 import { formatDate, getAdjacentPosts, getPost, getPosts } from "@/lib/posts";
 import { createPageMetadata } from "@/lib/site";
-import { getViewStore } from "@/lib/views";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
@@ -35,25 +36,40 @@ export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-  const initialViews = await getViewStore().get(slug);
+
+  // 标签 + 分类去重后按同一组顺序展示，避免重复出现
+  const metaTags = post.category
+    ? [...new Set([...post.tags, post.category])]
+    : post.tags;
 
   return (
     <article>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-muted">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span aria-hidden>·</span>
         <span>{post.readingMinutes} 分钟阅读</span>
         <span aria-hidden>·</span>
-        <ViewCounter slug={post.slug} initialViews={initialViews} />
-        {post.category ? (
+        <Suspense fallback={<span className="text-xs">0 次浏览</span>}>
+          <PostViews slug={post.slug} />
+        </Suspense>
+        {metaTags.length > 0 ? (
           <>
             <span aria-hidden>·</span>
-            <Link
-              href={`/categories/${encodeURIComponent(post.category)}`}
-              className="hover:text-foreground"
-            >
-              {post.category}
-            </Link>
+            <span className="flex flex-wrap items-center gap-1.5">
+              {metaTags.map((tag) => (
+                <Link
+                  key={tag}
+                  href={
+                    tag === post.category
+                      ? `/categories/${encodeURIComponent(tag)}`
+                      : `/tags/${encodeURIComponent(tag)}`
+                  }
+                  className="rounded-full border border-line px-2 py-0.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                >
+                  {tag}
+                </Link>
+              ))}
+            </span>
           </>
         ) : null}
       </p>
@@ -69,24 +85,13 @@ export default async function PostPage({ params }: PostPageProps) {
           sizes="(max-width: 768px) 100vw, 720px"
         />
       ) : null}
-      {post.tags.length > 0 ? (
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <li key={tag}>
-              <Link
-                href={`/tags/${encodeURIComponent(tag)}`}
-                className="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-line-strong hover:text-foreground"
-              >
-                {tag}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
       <div className="post-body mt-8 text-[17px] tracking-[0.01em] text-foreground/90">
         <MdxContent source={post.content} />
       </div>
       <PostNav {...getAdjacentPosts(post.slug)} />
+      <Suspense fallback={null}>
+        <PostComments slug={post.slug} />
+      </Suspense>
     </article>
   );
 }
