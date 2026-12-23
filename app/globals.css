@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --inline-code-bg: #f4f4f5;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #ededed;
+  --inline-code-bg: #27272a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Source Han Sans SC", "Noto Sans SC", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* 中文正文：避免孤字、长串英文撑破容器 */
+.post-body {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-autospace: normal;
+}
+
+.post-body p {
+  text-wrap: pretty;
+}
+
+.post-body h1,
+.post-body h2,
+.post-body h3 {
+  text-wrap: balance;
+}
+
+/* 代码块：Shiki 输出的行布局与滚动 */
+.post-body [data-rehype-pretty-code-figure] {
+  margin: 1.75rem 0;
+}
+
+.post-body [data-rehype-pretty-code-figure] pre {
+  margin: 0;
+}
+
+.post-body [data-rehype-pretty-code-figure] code {
+  display: grid;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.post-body [data-rehype-pretty-code-figure] [data-line] {
+  padding-inline: 0.25rem;
+  min-height: 1.75em;
+}
+
+/* Shiki 双主题：亮色用浅底，暗色用深底 */
+.post-body [data-rehype-pretty-code-figure] pre,
+.post-body [data-rehype-pretty-code-figure] code {
+  background-color: #f6f8fa;
+}
+
+.dark .post-body [data-rehype-pretty-code-figure] pre,
+.dark .post-body [data-rehype-pretty-code-figure] code {
+  background-color: #161b22;
+}
+
+.post-body [data-rehype-pretty-code-figure] pre {
+  border: 1px solid #e4e4e7;
+}
+
+.dark .post-body [data-rehype-pretty-code-figure] pre {
+  border-color: #27272a;
+}
+
+.post-body [data-rehype-pretty-code-figure] span {
+  color: var(--shiki-light);
+}
+
+.dark .post-body [data-rehype-pretty-code-figure] span {
+  color: var(--shiki-dark);
+}

@@ -1,0 +1,32 @@
+{
+  "name": "my_blog",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "og:font": "node scripts/build-og-font.mjs",
+    "og:cover": "node scripts/make-sample-cover.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "next": "16.5.3",
+    "next-mdx-remote": "^6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-pretty-code": "^0.14.6",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
