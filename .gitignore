@@ -47,3 +47,6 @@ dist/
 .astro/
 .env
 .env.*
+
+# 本地浏览量计数
+.data/

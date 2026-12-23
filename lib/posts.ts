@@ -14,6 +14,8 @@ export type Post = {
   tags: string[];
   category?: string;
   cover?: { src: string; width: number; height: number };
+  /** cover 是否只是从正文首图推断出来的（详情页已渲染正文，因此不再重复显示） */
+  coverFromContent?: boolean;
   content: string;
   readingMinutes: number;
 };
@@ -60,9 +62,13 @@ function readPost(fileName: string): Post {
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
 
+  // frontmatter 没写 cover 时，退回正文里的第一张图片（详情页显示的那张）
+  const contentImage = content.match(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/)?.[1];
+  const coverSource = data.cover ? String(data.cover) : contentImage;
+
   let cover: Post["cover"];
-  if (data.cover) {
-    const relative = String(data.cover).replace(/^\/images\//, "");
+  if (coverSource) {
+    const relative = coverSource.replace(/^\/images\//, "");
     const coverPath = path.join(process.cwd(), "public", "images", relative);
     if (fs.existsSync(coverPath)) {
       cover = {
@@ -80,6 +86,7 @@ function readPost(fileName: string): Post {
     tags: toStringList(data.tags),
     category: data.category ? String(data.category) : undefined,
     cover,
+    coverFromContent: !data.cover && Boolean(cover),
     content,
     readingMinutes: estimateReadingMinutes(content),
   };

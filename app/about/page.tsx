@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { createPageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
@@ -12,21 +11,11 @@ export default function AboutPage() {
   return (
     <div className="space-y-5 text-[17px] leading-8">
       <h1 className="text-3xl font-semibold tracking-tight">关于</h1>
+      <p>一个在新加坡重新出发的中国人。</p>
       <p>
-        拾记是一个个人博客，用来放读书笔记、写作草稿和把界面做窄一点的记录。文章先写在本地数据里，以后可以换成 Markdown 文件。
+        辞去过去稳定的工作，把自己放进全新的环境里。这里记录异乡的日常、思考与碎碎念——写下来，才留得住。
       </p>
-      <p>
-        目前有四个入口：
-        <Link href="/" className="mx-1 underline underline-offset-4">
-          首页
-        </Link>
-        看最新文章，点进标题阅读全文，
-        <Link href="/tags" className="mx-1 underline underline-offset-4">
-          标签
-        </Link>
-        按分类和标签筛选。
-      </p>
-      <p className="text-muted">写得慢一点也没关系。</p>
+      <p>人生是旷野，愿你我步履不停。</p>
     </div>
   );
 }

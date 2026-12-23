@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content-renderer";
 import { PostNav } from "@/components/post-nav";
+import { ViewCounter } from "@/components/view-counter";
 import { formatDate, getAdjacentPosts, getPost, getPosts } from "@/lib/posts";
 import { createPageMetadata } from "@/lib/site";
+import { getViewStore } from "@/lib/views";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +35,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
+  const initialViews = await getViewStore().get(slug);
 
   return (
     <article>
@@ -40,6 +43,8 @@ export default async function PostPage({ params }: PostPageProps) {
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span aria-hidden>·</span>
         <span>{post.readingMinutes} 分钟阅读</span>
+        <span aria-hidden>·</span>
+        <ViewCounter slug={post.slug} initialViews={initialViews} />
         {post.category ? (
           <>
             <span aria-hidden>·</span>
@@ -53,7 +58,7 @@ export default async function PostPage({ params }: PostPageProps) {
         ) : null}
       </p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance">{post.title}</h1>
-      {post.cover ? (
+      {post.cover && !post.coverFromContent ? (
         <Image
           src={post.cover.src}
           alt=""

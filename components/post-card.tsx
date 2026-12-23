@@ -3,6 +3,9 @@ import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import type { PostSummary } from "@/lib/posts";
 
+/** 文章没有封面图时使用的默认封面 */
+const DEFAULT_COVER = "/images/cover-default.png";
+
 type PostCardProps = {
   post: PostSummary;
   /** 可选：点击标签时只做前端筛选，而不是跳转标签页 */
@@ -74,27 +77,13 @@ export function PostCard({ post, onTagSelect, activeTag }: PostCardProps) {
           tabIndex={-1}
           className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-muted sm:block"
         >
-          {post.cover ? (
-            <Image
-              src={post.cover.src}
-              alt=""
-              fill
-              sizes="96px"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-            />
-          ) : (
-            // 无封面占位：低饱和暖色几何块
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span
-                aria-hidden
-                className="h-10 w-10 rounded-full bg-linear-to-br from-accent/25 to-accent-soft"
-              />
-              <span
-                aria-hidden
-                className="absolute right-2 bottom-2 h-6 w-6 rounded-full border border-accent/30"
-              />
-            </span>
-          )}
+          <Image
+            src={post.cover?.src ?? DEFAULT_COVER}
+            alt=""
+            fill
+            sizes="96px"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+          />
         </Link>
       </div>
     </article>
