@@ -14,7 +14,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={isDark ? "切换到明亮模式" : "切换到暗色模式"}
       title={isDark ? "切换到明亮模式" : "切换到暗色模式"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-foreground"
     >
       {isDark ? (
         <svg

@@ -36,7 +36,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <article>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span aria-hidden>·</span>
         <span>{post.readingMinutes} 分钟阅读</span>
@@ -45,7 +45,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <span aria-hidden>·</span>
             <Link
               href={`/categories/${encodeURIComponent(post.category)}`}
-              className="hover:text-zinc-950 dark:hover:text-zinc-50"
+              className="hover:text-foreground"
             >
               {post.category}
             </Link>
@@ -60,7 +60,7 @@ export default async function PostPage({ params }: PostPageProps) {
           width={post.cover.width}
           height={post.cover.height}
           priority
-          className="mt-6 h-auto w-full rounded-lg"
+          className="mt-6 h-auto w-full rounded-xl border border-line"
           sizes="(max-width: 768px) 100vw, 720px"
         />
       ) : null}
@@ -70,7 +70,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <li key={tag}>
               <Link
                 href={`/tags/${encodeURIComponent(tag)}`}
-                className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-600 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-300"
+                className="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-line-strong hover:text-foreground"
               >
                 {tag}
               </Link>
@@ -78,7 +78,7 @@ export default async function PostPage({ params }: PostPageProps) {
           ))}
         </ul>
       ) : null}
-      <div className="post-body mt-8 text-[17px] tracking-[0.01em] text-zinc-800 dark:text-zinc-200">
+      <div className="post-body mt-8 text-[17px] tracking-[0.01em] text-foreground/90">
         <MdxContent source={post.content} />
       </div>
       <PostNav {...getAdjacentPosts(post.slug)} />

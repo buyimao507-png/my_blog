@@ -21,15 +21,18 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-zinc-200/80 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
-      <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-        <Link href="/" className="text-base font-semibold tracking-tight">
+      <header className="sticky top-0 z-20 border-b border-line/80 bg-background/85 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <Link href="/" className="flex items-baseline gap-2 text-base font-semibold tracking-tight">
           拾记
+          <span className="hidden text-[11px] font-normal tracking-[0.2em] text-muted sm:inline">
+            NOTES
+          </span>
         </Link>
         <div className="flex items-center gap-1">
           <nav
             id="site-nav"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-14 flex-col border-b border-zinc-200 bg-white px-3 py-2 md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 dark:border-zinc-800 dark:bg-zinc-950 md:dark:bg-transparent`}
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-14 flex-col border-b border-line bg-surface px-3 py-2 md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0`}
           >
             {links.map((link) => {
               const active = isActive(pathname, link.href);
@@ -41,8 +44,8 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={`rounded-md px-3 py-2 text-sm ${
                     active
-                      ? "font-medium text-zinc-950 dark:text-zinc-50"
-                      : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
+                      ? "font-medium text-foreground"
+                      : "text-muted hover:text-foreground"
                   }`}
                 >
                   {link.label}
@@ -53,7 +56,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-zinc-700 md:hidden dark:text-zinc-200"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground md:hidden"
             aria-expanded={open}
             aria-controls="site-nav"
             aria-label={open ? "关闭菜单" : "打开菜单"}

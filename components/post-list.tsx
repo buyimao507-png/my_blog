@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate, type PostSummary } from "@/lib/posts";
+import { formatDate } from "@/lib/format";
+import type { PostSummary } from "@/lib/posts";
 
 export function PostList({ posts }: { posts: PostSummary[] }) {
   if (posts.length === 0) {
-    return <p className="text-zinc-500">这里还没有文章。</p>;
+    return <p className="text-muted">这里还没有文章。</p>;
   }
 
   return (
-    <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
+    <ul className="grid gap-4">
       {posts.map((post) => (
-        <li key={post.slug} className="py-6 first:pt-0">
-          <article>
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500">
+        <li key={post.slug}>
+          <article className="card-lift h-full rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden>·</span>
               <span>{post.readingMinutes} 分钟阅读</span>
@@ -21,7 +22,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
                   <span aria-hidden>·</span>
                   <Link
                     href={`/categories/${encodeURIComponent(post.category)}`}
-                    className="hover:text-zinc-950 dark:hover:text-zinc-50"
+                    className="hover:text-foreground"
                   >
                     {post.category}
                   </Link>
@@ -40,19 +41,19 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
                   alt=""
                   width={post.cover.width}
                   height={post.cover.height}
-                  className="h-auto w-full rounded-lg"
+                  className="h-auto w-full rounded-xl border border-line"
                   sizes="(max-width: 768px) 100vw, 720px"
                 />
               </Link>
             ) : null}
-            <p className="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{post.description}</p>
+            <p className="mt-2 text-sm leading-7 text-muted">{post.description}</p>
             {post.tags.length > 0 ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {post.tags.map((tag) => (
                   <li key={tag}>
                     <Link
                       href={`/tags/${encodeURIComponent(tag)}`}
-                      className="rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs text-zinc-600 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-300"
+                      className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-foreground"
                     >
                       {tag}
                     </Link>

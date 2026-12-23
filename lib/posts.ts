@@ -155,8 +155,4 @@ export function getCategories(): { name: string; count: number }[] {
     .sort((a, b) => a.name.localeCompare(b.name, "zh"));
 }
 
-export function formatDate(date: string): string {
-  const [year, month, day] = date.split("-");
-  if (!year || !month || !day) return date;
-  return `${year}年${Number(month)}月${Number(day)}日`;
-}
+export { formatDate } from "@/lib/format";

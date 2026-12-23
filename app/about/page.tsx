@@ -26,7 +26,7 @@ export default function AboutPage() {
         </Link>
         按分类和标签筛选。
       </p>
-      <p className="text-zinc-600 dark:text-zinc-400">写得慢一点也没关系。</p>
+      <p className="text-muted">写得慢一点也没关系。</p>
     </div>
   );
 }

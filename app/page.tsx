@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { PostList } from "@/components/post-list";
-import { getPosts } from "@/lib/posts";
+import { PostExplorer } from "@/components/post-explorer";
+import { WarmBanner } from "@/components/warm-banner";
+import { getPosts, getTags } from "@/lib/posts";
 import { createPageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
@@ -11,16 +12,16 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function HomePage() {
   const posts = getPosts();
+  const tags = getTags();
 
   return (
-    <div>
-      <h1 className="text-3xl font-semibold tracking-tight">最新文章</h1>
-      <p className="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">
-        最近写下来的 {posts.length} 篇，按日期从新到旧排列。
-      </p>
-      <div className="mt-8">
-        <PostList posts={posts} />
-      </div>
+    <div className="space-y-8">
+      <WarmBanner
+        title="把日子读慢一点"
+        subtitle="阅读笔记、写作草稿和日常里值得留下的片段，都收在这里。"
+        count={posts.length}
+      />
+      <PostExplorer posts={posts} tags={tags} />
     </div>
   );
 }

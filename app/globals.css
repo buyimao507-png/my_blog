@@ -3,22 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #18181b;
-  --inline-code-bg: #f4f4f5;
+  /* 暖色极简杂志风：浅色模式为微暖米色纸感 */
+  --background: #faf7f2;
+  --foreground: #2b2622;
+  --surface: #fffdfa;
+  --surface-muted: #f4efe7;
+  --border: #e8e0d4;
+  --border-strong: #d8cdbc;
+  --muted: #7c7268;
+  --accent: #b4703f;
+  --accent-soft: #f0e3d5;
+  --inline-code-bg: #f1eae0;
   color-scheme: light;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #ededed;
-  --inline-code-bg: #27272a;
+  /* 深色模式：偏暖的墨色，而不是纯黑 */
+  --background: #17140f;
+  --foreground: #ece5da;
+  --surface: #1e1a15;
+  --surface-muted: #26211b;
+  --border: #322b23;
+  --border-strong: #463c31;
+  --muted: #a39889;
+  --accent: #e0a172;
+  --accent-soft: #3a2c21;
+  --inline-code-bg: #2a241d;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -29,6 +52,11 @@ body {
   font-family: var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     "Source Han Sans SC", "Noto Sans SC", sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
 }
 
 /* 中文正文：避免孤字、长串英文撑破容器 */
@@ -95,4 +123,85 @@ body {
 
 .dark .post-body [data-rehype-pretty-code-figure] span {
   color: var(--shiki-dark);
+}
+
+/* Banner：低饱和暖色几何层，纯 CSS 绘制，不下发图片 */
+.warm-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 140% at 8% 0%, #f6e2cd 0%, transparent 58%),
+    radial-gradient(90% 120% at 100% 12%, #efd9c4 0%, transparent 62%),
+    linear-gradient(150deg, #fbf1e4 0%, #f5e7d6 52%, #f0dcc7 100%);
+}
+
+.dark .warm-banner {
+  background:
+    radial-gradient(120% 140% at 8% 0%, #3b2a1d 0%, transparent 58%),
+    radial-gradient(90% 120% at 100% 12%, #32251a 0%, transparent 62%),
+    linear-gradient(150deg, #241d16 0%, #2b221a 52%, #332619 100%);
+}
+
+.warm-banner::before,
+.warm-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+}
+
+/* 半透明的暖色圆盘 */
+.warm-banner::before {
+  width: 15rem;
+  height: 15rem;
+  right: -3.5rem;
+  top: -5.5rem;
+  background: linear-gradient(140deg, rgb(196 124 72 / 0.34), rgb(214 168 122 / 0.12));
+}
+
+/* 细线圆环 */
+.warm-banner::after {
+  width: 11rem;
+  height: 11rem;
+  right: 4.5rem;
+  bottom: -6.5rem;
+  border: 1px solid rgb(160 108 68 / 0.35);
+  background: radial-gradient(circle at 30% 30%, rgb(233 201 168 / 0.4), transparent 68%);
+}
+
+.dark .warm-banner::before {
+  background: linear-gradient(140deg, rgb(224 161 114 / 0.22), rgb(140 96 60 / 0.1));
+}
+
+.dark .warm-banner::after {
+  border-color: rgb(224 161 114 / 0.24);
+  background: radial-gradient(circle at 30% 30%, rgb(120 82 50 / 0.35), transparent 68%);
+}
+
+/* 卡片 hover 微上浮 */
+.card-lift {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 24px -18px rgb(74 52 33 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift {
+    transition: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
 }

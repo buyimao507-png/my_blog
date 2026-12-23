@@ -32,18 +32,18 @@ export default async function TagPage({ params }: TagPageProps) {
 
   return (
     <div>
-      <p className="text-sm text-zinc-500">
-        <Link href="/tags" className="hover:text-zinc-950 dark:hover:text-zinc-50">
+      <p className="text-sm text-muted">
+        <Link href="/tags" className="hover:text-foreground">
           全部标签
         </Link>
       </p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{name}</h1>
-      <p className="mt-3 flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 flex items-center gap-2 text-muted">
         <span>{posts.length} 篇文章</span>
         <span aria-hidden>·</span>
         <a
           href={`/tags/${encodeURIComponent(name)}/rss.xml`}
-          className="text-sm underline underline-offset-4 hover:text-zinc-950 dark:hover:text-zinc-50"
+          className="text-sm underline underline-offset-4 hover:text-foreground"
         >
           RSS
         </a>

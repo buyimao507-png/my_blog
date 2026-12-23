@@ -55,16 +55,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <Suspense fallback={<div className="h-14 border-b border-zinc-200 dark:border-zinc-800" />}>
+        <Suspense fallback={<div className="h-14 border-b border-line" />}>
           <SiteHeader />
         </Suspense>
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">{children}</main>
-        <footer className="flex items-center justify-center gap-2 border-t border-zinc-200 py-6 text-sm text-zinc-500 dark:border-zinc-800">
-          <span>{siteConfig.name}</span>
-          <span aria-hidden>·</span>
-          <a href="/rss.xml" className="hover:text-zinc-950 dark:hover:text-zinc-50">
-            RSS
-          </a>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:py-12">{children}</main>
+        <footer className="border-t border-line">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-6 text-sm text-muted">
+            <span>
+              {siteConfig.name} · 写下来，才留得住
+            </span>
+            <span className="flex items-center gap-2">
+              <a href="/rss.xml" className="transition-colors hover:text-foreground">
+                RSS
+              </a>
+              <span aria-hidden>·</span>
+              <a href="/sitemap.xml" className="transition-colors hover:text-foreground">
+                Sitemap
+              </a>
+            </span>
+          </div>
         </footer>
       </body>
     </html>

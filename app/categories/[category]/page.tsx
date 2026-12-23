@@ -31,13 +31,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div>
-      <p className="text-sm text-zinc-500">
-        <Link href="/tags" className="hover:text-zinc-950 dark:hover:text-zinc-50">
+      <p className="text-sm text-muted">
+        <Link href="/tags" className="hover:text-foreground">
           全部标签与分类
         </Link>
       </p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{name}</h1>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{posts.length} 篇文章</p>
+      <p className="mt-3 text-muted">{posts.length} 篇文章</p>
       <div className="mt-8">
         <PostList posts={posts} />
       </div>

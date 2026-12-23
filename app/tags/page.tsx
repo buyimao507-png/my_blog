@@ -17,7 +17,7 @@ export default function TagsPage() {
     <div className="space-y-12">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">标签与分类</h1>
-        <p className="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 leading-7 text-muted">
           一篇文章属于一个分类，可以带多个标签。
         </p>
       </div>
@@ -28,10 +28,10 @@ export default function TagsPage() {
             <li key={category.name}>
               <Link
                 href={`/categories/${encodeURIComponent(category.name)}`}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1.5 text-sm hover:border-zinc-400 dark:border-zinc-700"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm hover:border-line-strong "
               >
                 {category.name}
-                <span className="text-zinc-500">{category.count}</span>
+                <span className="text-muted">{category.count}</span>
               </Link>
             </li>
           ))}
@@ -44,10 +44,10 @@ export default function TagsPage() {
             <li key={tag.name}>
               <Link
                 href={`/tags/${encodeURIComponent(tag.name)}`}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1.5 text-sm hover:border-zinc-400 dark:border-zinc-700"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm hover:border-line-strong "
               >
                 {tag.name}
-                <span className="text-zinc-500">{tag.count}</span>
+                <span className="text-muted">{tag.count}</span>
               </Link>
             </li>
           ))}
